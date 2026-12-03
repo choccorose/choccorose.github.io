@@ -45,17 +45,29 @@
   width: 10px;
   height: 96px;
   margin: -48px 0 0 -5px;
-  background: url("../img/chocco-bites-rotulo.jpg") no-repeat,
-    linear-gradient(#841f24 0 11%, #f3ebe1 11% 89%, #145044 89%);
   transform-style: preserve-3d;
 }
 
+.bites-wall::before,
 .bites-wall::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(#e9e2d9, #bfb0a0);
+  -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
+}
+
+.bites-wall::before {
+  background-image: url("../img/chocco-bites-rotulo.jpg"),
+    linear-gradient(#841f24 0 11%, #f3ebe1 11% 89%, #145044 89%);
+  background-repeat: no-repeat, repeat;
+  background-size: inherit;
+  background-position-x: inherit;
+  transform: translateZ(.1px);
+}
+
+.bites-wall::after {
+  background: linear-gradient(#f1e9df, #c9b9a9);
   transform: translateZ(-.5px) rotateY(180deg);
 }
 
